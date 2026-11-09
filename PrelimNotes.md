@@ -22,7 +22,11 @@
 - Moisture
 
 
-## Radio 
+## Radio
+- Transmit Power: 1-5 Watts
+- 70cm UHF
+- 17.5 cm dipole Antenna
+  
 
 
 
