@@ -1,1 +1,29 @@
+# Narkina I Preliminary Design Notes
+
+## Rocket Specs
+
+- Weight: 1.5 lb
+- Length: 2.5 ft
+- Motor: F or G class
+- Diameter: 3 in
+
+
+## Avionics Bay
+- Length: 7 in
+
+**Big Components**
+- MCU: ESP32
+- Radio Module: ???
+- Antenna: 1/4 Wave Dipole
+
+**Sensors**
+- Barometric Altimeter
+- Temperature
+- Moisture
+
+
+
+
+
+  
 
