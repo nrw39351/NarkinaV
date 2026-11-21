@@ -2,10 +2,11 @@
 
 ## Microcenter
 **Main Components**
-- Adafruit RFM69HCW 433Mhz Breakout
-- Pimoroni Multi-Sensor Stick (BME280 + LTR559 + LSM6DS3)
-- Adafruit Industries Feather STM32F405 Express
-- Inland ESP32-WROOM-32D Module
+- Adafruit RFM69HCW 433Mhz Breakout/Feather x2 ($18.99) 
+- Pimoroni Multi-Sensor Stick (BME280 + LTR559 + LSM6DS3) ($24.00)
+- Adafruit Industries Feather STM32F405 Express ($9.99)
+- Inland ESP32-WROOM-32D Module ($9.99)
+- Total price = $62.97
 
 **Sub-Pieces**
 - Solderless Breadboards	Inland 830 Tie Points Solderless BreadBoard	$4.99	2	~$9.98
