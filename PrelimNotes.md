@@ -12,8 +12,8 @@
 - Length: 7 in
 
 **Big Components**
-- MCU: ESP32
-- Radio Module: ???
+- MCU: ESP32 
+- Radio Module: Adafruit RFM69HCW 433Mhz Breakout
 - Antenna: 1/4 Wave Dipole
 
 **Sensors**
@@ -26,6 +26,8 @@
 - Transmit Power: 1-5 Watts
 - 70cm UHF
 - 17.5 cm dipole Antenna
+
+
   
 
 
