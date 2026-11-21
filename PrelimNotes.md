@@ -22,10 +22,13 @@
 - Moisture
 
 
-## Radio
+## Onboard RF
 - Transmit Power: 1-5 Watts
 - 70cm UHF
 - 17.5 cm dipole Antenna
+
+## Ground Station: 
+- Radio Module: Adafruit RFM69HCW 433MHz Breakout
 
 
   
