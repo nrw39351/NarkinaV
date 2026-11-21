@@ -20,15 +20,18 @@
 - Barometric Altimeter
 - Temperature
 - Moisture
+- Pimoroni Multi-Sensor Stick (BME280 + LTR559 + LSM6DS3)
 
 
 ## Onboard RF
 - Transmit Power: 1-5 Watts
 - 70cm UHF
 - 17.5 cm dipole Antenna
+- Microcontroller: Adafruit Industries Feather STM32F405 Express
 
 ## Ground Station: 
 - Radio Module: Adafruit RFM69HCW 433MHz Breakout
+- Microcontroller: ESP32
 
 
   
