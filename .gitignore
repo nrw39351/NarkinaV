@@ -1,0 +1,12 @@
+# PlatformIO build & cache directories
+.pio/
+**/.pio/
+
+# Generated compilation database (created per machine via `pio run -t compiledb`)
+compile_commands.json
+**/compile_commands.json
+
+# Editor / OS clutter
+.DS_Store
+*.swp
+*~
