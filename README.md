@@ -9,7 +9,7 @@ from Star Wars.
 ## Stage1
 - Name: Narkina I
 - **Goal/Plans**
-  - During this mission our goal is to successfully log continuous telemetry data during flight. The telemetry will be stored on board.
+  - During this mission our goal is to successfully log telemetry data during flight. The telemetry will be stored on board.
   - A secondary goal is to have a post-flight data processing system setup to be able to quickly view the data post flight.
   - We might also use this flight to test packetization efforts, and STM32f405 compatibility.
   - Initial research and development of antennas
