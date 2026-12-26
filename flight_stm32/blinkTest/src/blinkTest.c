@@ -5,6 +5,7 @@
 void loopBlink(void);
 void flipBit(void);
 void delay(uint32_t val);
+
 _Bool flag = 0;
 
 //systick 
@@ -15,7 +16,14 @@ typedef struct {
 	volatile uint32_t STK_CALIB; //+0x0C
 } SysTick_TypeDef;
 
-#define SysTick ((SysTick_TypeDef *) 0xE00E010) //Set systick base addr
+#define STMClockSpd 16000000UL
+
+#define SysTickReg ((SysTick_TypeDef *) 0xE00E010) //Set systick base addr
+volatile uint32_t ms_Ticks = 0;
+
+void SysTick_Handler(void) {
+	ms_Ticks++;
+}
 
 
 //TX pin on pinout
@@ -30,8 +38,8 @@ int main(void) {
 	
 	//Call loop function
 	//Initialize SysTick
-	SysTick->STK_LOAD &= ~(0x00FFFFFF << 0); //Clear reload bits
-	SysTick->STK_CTRL &= ~(7 << 0); //Clear control bits 
+	SysTickReg->STK_LOAD &= ~(0x00FFFFFF << 0); //Clear reload bits
+	SysTickReg->STK_CTRL &= ~(7 << 0); //Clear control bits 
 	
 
 	loopBlink();	
@@ -54,14 +62,18 @@ void flipBit(void) {
 	delay(8000);
 }
 
-void delay(uint32_t val) {
-	//Set count 
+//Val in ms
+void SysTick_Init(uint32_t val) {
+	//Set count to 1 ms
 	
-	SysTick->STK_LOAD = (val - 1UL) & 0x00FFFFFFUL; //Set reload bits
-	SysTick->STK_VAL = 0x0UL;
-	SysTick->STK_CTRL &= ~(7 << 0); //Clear control bits 
+	SysTickReg->STK_LOAD = ((STMClockSpd / 1000UL) - 1UL) & 0x00FFFFFFUL; //Set reload bits
+	SysTickReg->STK_VAL = 0x0UL; //Clear current value
+	SysTickReg->STK_CTRL &= ~((7 << 0) | (1 << 16)); //Clear control bits 
+	SysTickReg->STK_CTRL |= (6 << 0); //Init complete
+	//Set to throw exception upon completion
+	uint32_t startTick = ms_Ticks;
+	while (() < 
 	
-	//count flag reg
 	
 	
 }
