@@ -1,0 +1,176 @@
+
+blinkTest.o:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000000 <SysTick_Handler>:
+   0:	b480      	push	{r7}
+   2:	af00      	add	r7, sp, #0
+   4:	4b04      	ldr	r3, [pc, #16]	@ (18 <SysTick_Handler+0x18>)
+   6:	681b      	ldr	r3, [r3, #0]
+   8:	3301      	adds	r3, #1
+   a:	4a03      	ldr	r2, [pc, #12]	@ (18 <SysTick_Handler+0x18>)
+   c:	6013      	str	r3, [r2, #0]
+   e:	bf00      	nop
+  10:	46bd      	mov	sp, r7
+  12:	bc80      	pop	{r7}
+  14:	4770      	bx	lr
+  16:	bf00      	nop
+  18:	00000000 			@ <UNDEFINED> instruction: 00000000
+
+0000001c <main>:
+  1c:	b580      	push	{r7, lr}
+  1e:	af00      	add	r7, sp, #0
+  20:	4b14      	ldr	r3, [pc, #80]	@ (74 <main+0x58>)
+  22:	681b      	ldr	r3, [r3, #0]
+  24:	4a13      	ldr	r2, [pc, #76]	@ (74 <main+0x58>)
+  26:	f023 0302 	bic.w	r3, r3, #2
+  2a:	6013      	str	r3, [r2, #0]
+  2c:	4b11      	ldr	r3, [pc, #68]	@ (74 <main+0x58>)
+  2e:	681b      	ldr	r3, [r3, #0]
+  30:	4a10      	ldr	r2, [pc, #64]	@ (74 <main+0x58>)
+  32:	f043 0302 	orr.w	r3, r3, #2
+  36:	6013      	str	r3, [r2, #0]
+  38:	4b0f      	ldr	r3, [pc, #60]	@ (78 <main+0x5c>)
+  3a:	681b      	ldr	r3, [r3, #0]
+  3c:	4a0e      	ldr	r2, [pc, #56]	@ (78 <main+0x5c>)
+  3e:	f423 1340 	bic.w	r3, r3, #3145728	@ 0x300000
+  42:	6013      	str	r3, [r2, #0]
+  44:	4b0c      	ldr	r3, [pc, #48]	@ (78 <main+0x5c>)
+  46:	681b      	ldr	r3, [r3, #0]
+  48:	4a0b      	ldr	r2, [pc, #44]	@ (78 <main+0x5c>)
+  4a:	f443 1300 	orr.w	r3, r3, #2097152	@ 0x200000
+  4e:	6013      	str	r3, [r2, #0]
+  50:	4b0a      	ldr	r3, [pc, #40]	@ (7c <main+0x60>)
+  52:	685b      	ldr	r3, [r3, #4]
+  54:	4a09      	ldr	r2, [pc, #36]	@ (7c <main+0x60>)
+  56:	f003 437f 	and.w	r3, r3, #4278190080	@ 0xff000000
+  5a:	6053      	str	r3, [r2, #4]
+  5c:	4b07      	ldr	r3, [pc, #28]	@ (7c <main+0x60>)
+  5e:	681b      	ldr	r3, [r3, #0]
+  60:	4a06      	ldr	r2, [pc, #24]	@ (7c <main+0x60>)
+  62:	f023 0307 	bic.w	r3, r3, #7
+  66:	6013      	str	r3, [r2, #0]
+  68:	f7ff fffe 	bl	80 <loopBlink>
+  6c:	2300      	movs	r3, #0
+  6e:	4618      	mov	r0, r3
+  70:	bd80      	pop	{r7, pc}
+  72:	bf00      	nop
+  74:	40023830 			@ <UNDEFINED> instruction: 40023830
+  78:	40020400 			@ <UNDEFINED> instruction: 40020400
+  7c:	0e00e010 			@ <UNDEFINED> instruction: 0e00e010
+
+00000080 <loopBlink>:
+  80:	b580      	push	{r7, lr}
+  82:	af00      	add	r7, sp, #0
+  84:	f7ff fffe 	bl	8a <flipBit>
+  88:	e7fc      	b.n	84 <loopBlink+0x4>
+
+0000008a <flipBit>:
+  8a:	b580      	push	{r7, lr}
+  8c:	af00      	add	r7, sp, #0
+  8e:	4b0e      	ldr	r3, [pc, #56]	@ (c8 <flipBit+0x3e>)
+  90:	781b      	ldrb	r3, [r3, #0]
+  92:	2b00      	cmp	r3, #0
+  94:	d009      	beq.n	aa <flipBit+0x20>
+  96:	4b0d      	ldr	r3, [pc, #52]	@ (cc <flipBit+0x42>)
+  98:	681b      	ldr	r3, [r3, #0]
+  9a:	4a0c      	ldr	r2, [pc, #48]	@ (cc <flipBit+0x42>)
+  9c:	f443 6380 	orr.w	r3, r3, #1024	@ 0x400
+  a0:	6013      	str	r3, [r2, #0]
+  a2:	4b09      	ldr	r3, [pc, #36]	@ (c8 <flipBit+0x3e>)
+  a4:	2200      	movs	r2, #0
+  a6:	701a      	strb	r2, [r3, #0]
+  a8:	e008      	b.n	bc <flipBit+0x32>
+  aa:	4b08      	ldr	r3, [pc, #32]	@ (cc <flipBit+0x42>)
+  ac:	681b      	ldr	r3, [r3, #0]
+  ae:	4a07      	ldr	r2, [pc, #28]	@ (cc <flipBit+0x42>)
+  b0:	f043 6380 	orr.w	r3, r3, #67108864	@ 0x4000000
+  b4:	6013      	str	r3, [r2, #0]
+  b6:	4b04      	ldr	r3, [pc, #16]	@ (c8 <flipBit+0x3e>)
+  b8:	2201      	movs	r2, #1
+  ba:	701a      	strb	r2, [r3, #0]
+  bc:	f44f 707a 	mov.w	r0, #1000	@ 0x3e8
+  c0:	f7ff fffe 	bl	d0 <delay>
+  c4:	bf00      	nop
+  c6:	bd80      	pop	{r7, pc}
+  c8:	00000000 			@ <UNDEFINED> instruction: 00000000
+  cc:	40023818 			@ <UNDEFINED> instruction: 40023818
+
+000000d0 <delay>:
+  d0:	b480      	push	{r7}
+  d2:	b085      	sub	sp, #20
+  d4:	af00      	add	r7, sp, #0
+  d6:	6078      	str	r0, [r7, #4]
+  d8:	4b15      	ldr	r3, [pc, #84]	@ (130 <delay+0x60>)
+  da:	681b      	ldr	r3, [r3, #0]
+  dc:	60fb      	str	r3, [r7, #12]
+  de:	4b15      	ldr	r3, [pc, #84]	@ (134 <delay+0x64>)
+  e0:	f643 627f 	movw	r2, #15999	@ 0x3e7f
+  e4:	605a      	str	r2, [r3, #4]
+  e6:	4b13      	ldr	r3, [pc, #76]	@ (134 <delay+0x64>)
+  e8:	2200      	movs	r2, #0
+  ea:	609a      	str	r2, [r3, #8]
+  ec:	4b11      	ldr	r3, [pc, #68]	@ (134 <delay+0x64>)
+  ee:	681b      	ldr	r3, [r3, #0]
+  f0:	4a10      	ldr	r2, [pc, #64]	@ (134 <delay+0x64>)
+  f2:	f423 3380 	bic.w	r3, r3, #65536	@ 0x10000
+  f6:	f023 0307 	bic.w	r3, r3, #7
+  fa:	6013      	str	r3, [r2, #0]
+  fc:	4b0d      	ldr	r3, [pc, #52]	@ (134 <delay+0x64>)
+  fe:	681b      	ldr	r3, [r3, #0]
+ 100:	4a0c      	ldr	r2, [pc, #48]	@ (134 <delay+0x64>)
+ 102:	f043 0307 	orr.w	r3, r3, #7
+ 106:	6013      	str	r3, [r2, #0]
+ 108:	bf00      	nop
+ 10a:	4b09      	ldr	r3, [pc, #36]	@ (130 <delay+0x60>)
+ 10c:	681a      	ldr	r2, [r3, #0]
+ 10e:	68fb      	ldr	r3, [r7, #12]
+ 110:	1ad3      	subs	r3, r2, r3
+ 112:	687a      	ldr	r2, [r7, #4]
+ 114:	429a      	cmp	r2, r3
+ 116:	d2f8      	bcs.n	10a <delay+0x3a>
+ 118:	4b06      	ldr	r3, [pc, #24]	@ (134 <delay+0x64>)
+ 11a:	681b      	ldr	r3, [r3, #0]
+ 11c:	4a05      	ldr	r2, [pc, #20]	@ (134 <delay+0x64>)
+ 11e:	f023 0301 	bic.w	r3, r3, #1
+ 122:	6013      	str	r3, [r2, #0]
+ 124:	bf00      	nop
+ 126:	3714      	adds	r7, #20
+ 128:	46bd      	mov	sp, r7
+ 12a:	bc80      	pop	{r7}
+ 12c:	4770      	bx	lr
+ 12e:	bf00      	nop
+ 130:	00000000 			@ <UNDEFINED> instruction: 00000000
+ 134:	0e00e010 			@ <UNDEFINED> instruction: 0e00e010
+
+Disassembly of section .comment:
+
+00000000 <.comment>:
+   0:	43434700 	movtmi	r4, #14080	@ 0x3700
+   4:	4128203a 			@ <UNDEFINED> instruction: 4128203a
+   8:	20686372 			@ <UNDEFINED> instruction: 20686372
+   c:	6f706552 			@ <UNDEFINED> instruction: 6f706552
+  10:	6f746973 			@ <UNDEFINED> instruction: 6f746973
+  14:	20297972 			@ <UNDEFINED> instruction: 20297972
+  18:	322e3631 			@ <UNDEFINED> instruction: 322e3631
+  1c:	Address 0x1c is out of bounds.
+
+
+Disassembly of section .ARM.attributes:
+
+00000000 <.ARM.attributes>:
+   0:	00002d41 			@ <UNDEFINED> instruction: 00002d41
+   4:	61656100 			@ <UNDEFINED> instruction: 61656100
+   8:	01006962 			@ <UNDEFINED> instruction: 01006962
+   c:	00000023 			@ <UNDEFINED> instruction: 00000023
+  10:	2d453705 			@ <UNDEFINED> instruction: 2d453705
+  14:	0d06004d 			@ <UNDEFINED> instruction: 0d06004d
+  18:	02094d07 			@ <UNDEFINED> instruction: 02094d07
+  1c:	01140412 			@ <UNDEFINED> instruction: 01140412
+  20:	03170115 			@ <UNDEFINED> instruction: 03170115
+  24:	01190118 			@ <UNDEFINED> instruction: 01190118
+  28:	061e011a 			@ <UNDEFINED> instruction: 061e011a
+  2c:	Address 0x2c is out of bounds.
+
