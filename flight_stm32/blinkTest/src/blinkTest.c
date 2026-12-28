@@ -59,7 +59,7 @@ void flipBit(void) {
 		*(volatile uint32_t *)(GPIOB + 0x18) |= (1 << 26); //Reset bit 10 in GPIO_BSRR
 		flag = 1;
 	}
-	delay(8000);
+	delay(1000UL);
 }
 
 //Val in ms
@@ -71,11 +71,24 @@ void SysTick_Init(uint32_t val) {
 	SysTickReg->STK_CTRL &= ~((7 << 0) | (1 << 16)); //Clear control bits 
 	SysTickReg->STK_CTRL |= (6 << 0); //Init complete
 	//Set to throw exception upon completion
+	uint32_t startTick = ms_Ticks;	
+}
+
+void delay(uint32_t val) {
 	uint32_t startTick = ms_Ticks;
-	while (() < 
+	SysTickReg->STK_LOAD = ((STMClockSpd / 1000UL) - 1UL) & 0x00FFFFFFUL; //Set reload bits
+	SysTickReg->STK_VAL = 0x0UL; //Clear current value
+	SysTickReg->STK_CTRL &= ~((7 << 0) | (1 << 16)); //Clear control bits 
+	SysTickReg->STK_CTRL |= (7 << 0); //Load 
+		
+	while ((ms_Ticks - startTick) <= val) {	
+		//1ms pause
+	}
+	SysTickReg->STK_CTRL &= ~(1 << 0); //disable counter
 	
-	
-	
+		
+		
+
 }
 
 
