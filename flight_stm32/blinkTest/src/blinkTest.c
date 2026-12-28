@@ -62,17 +62,6 @@ void flipBit(void) {
 	delay(1000UL);
 }
 
-//Val in ms
-void SysTick_Init(uint32_t val) {
-	//Set count to 1 ms
-	
-	SysTickReg->STK_LOAD = ((STMClockSpd / 1000UL) - 1UL) & 0x00FFFFFFUL; //Set reload bits
-	SysTickReg->STK_VAL = 0x0UL; //Clear current value
-	SysTickReg->STK_CTRL &= ~((7 << 0) | (1 << 16)); //Clear control bits 
-	SysTickReg->STK_CTRL |= (6 << 0); //Init complete
-	//Set to throw exception upon completion
-	uint32_t startTick = ms_Ticks;	
-}
 
 void delay(uint32_t val) {
 	uint32_t startTick = ms_Ticks;
@@ -90,6 +79,20 @@ void delay(uint32_t val) {
 		
 
 }
+
+/*
+//Val in ms
+void SysTick_Init(uint32_t val) {
+	//Set count to 1 ms
+	
+	SysTickReg->STK_LOAD = ((STMClockSpd / 1000UL) - 1UL) & 0x00FFFFFFUL; //Set reload bits
+	SysTickReg->STK_VAL = 0x0UL; //Clear current value
+	SysTickReg->STK_CTRL &= ~((7 << 0) | (1 << 16)); //Clear control bits 
+	SysTickReg->STK_CTRL |= (6 << 0); //Init complete
+	//Set to throw exception upon completion
+	uint32_t startTick = ms_Ticks;	
+}
+*/
 
 
 
