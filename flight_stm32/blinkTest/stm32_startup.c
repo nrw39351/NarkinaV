@@ -36,15 +36,15 @@ void FLASH_Handler(void)   __attribute__((weak, alias("Default_Handler")));
 
 void RCC_Handler(void)   __attribute__((weak, alias("Default_Handler")));
 
-void EXTl0_Handler(void)   __attribute__((weak, alias("Default_Handler")));
+void EXTI0_Handler(void)   __attribute__((weak, alias("Default_Handler")));
 
-void EXTl1_Handler(void)   __attribute__((weak, alias("Default_Handler")));
+void EXTI1_Handler(void)   __attribute__((weak, alias("Default_Handler")));
 
-void EXTl2_Handler(void)   __attribute__((weak, alias("Default_Handler")));
+void EXTI2_Handler(void)   __attribute__((weak, alias("Default_Handler")));
 
-void EXTl3_Handler(void)   __attribute__((weak, alias("Default_Handler")));
+void EXTI3_Handler(void)   __attribute__((weak, alias("Default_Handler")));
 
-void EXTl4_Handler(void)   __attribute__((weak, alias("Default_Handler")));
+void EXTI4_Handler(void)   __attribute__((weak, alias("Default_Handler")));
 
 void DMA1_Stream0_Handler(void)   __attribute__((weak, alias("Default_Handler")));
 
@@ -64,11 +64,11 @@ void ADC_Handler(void)   __attribute__((weak, alias("Default_Handler")));
 
 void CAN1_TX_Handler(void)   __attribute__((weak, alias("Default_Handler")));
 
-void CAN_RX0_Handler(void)   __attribute__((weak, alias("Default_Handler")));
+void CAN1_RX0_Handler(void)   __attribute__((weak, alias("Default_Handler")));
 
-void CAN_RX1_Handler(void)   __attribute__((weak, alias("Default_Handler")));
+void CAN1_RX1_Handler(void)   __attribute__((weak, alias("Default_Handler")));
 
-void CAN_SCE_Handler(void)   __attribute__((weak, alias("Default_Handler")));
+void CAN1_SCE_Handler(void)   __attribute__((weak, alias("Default_Handler")));
 
 void EXTI9_5_Handler(void)   __attribute__((weak, alias("Default_Handler")));
 
@@ -210,76 +210,89 @@ uint32_t vectors[] __attribute__((section(".isr_vector"))) = {
 		//
 		//Spacer between system vectors and others
 		//
-	(uint32_t)&WWDG_Handler,
-	(uint32_t)&PVD_Handler,
-	(uint32_t)&TAMP_STAMP_Handler,
-	(uint32_t)&RTC_WKUP_Handler,
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-	(uint32_t)&
-
+	(uint32_t)&WWDG_Handler,		//0
+	(uint32_t)&PVD_Handler,			//1
+	(uint32_t)&TAMP_STAMP_Handler,		//2
+	(uint32_t)&RTC_WKUP_Handler,		//3
+	(uint32_t)&FLASH_Handler,		//4
+	(uint32_t)&RCC_Handler,			//5
+	(uint32_t)&EXTI0_Handler,		//6
+	(uint32_t)&EXTI1_Handler,		//7
+	(uint32_t)&EXTI2_Handler,		//8
+	(uint32_t)&EXTI3_Handler,		//9
+	(uint32_t)&EXTI4_Handler,		//10
+	(uint32_t)&DMA1_Stream0_Handler,
+	(uint32_t)&DMA1_Stream1_Handler,
+	(uint32_t)&DMA1_Stream2_Handler,
+	(uint32_t)&DMA1_Stream3_Handler,
+	(uint32_t)&DMA1_Stream4_Handler,	//15
+	(uint32_t)&DMA1_Stream5_Handler,	
+	(uint32_t)&DMA1_Stream6_Handler,
+	(uint32_t)&ADC_Handler,
+	(uint32_t)&CAN1_TX_Handler,
+	(uint32_t)&CAN1_RX0_Handler,		//20
+	(uint32_t)&CAN1_RX1_Handler,		
+	(uint32_t)&CAN1_SCE_Handler,
+	(uint32_t)&EXTI9_5_Handler,
+	(uint32_t)&TIM1_BRK_TIM9_Handler,
+	(uint32_t)&TIM1_UP_TIM10_Handler,	//25
+	(uint32_t)&TIM1_TRG_COM_TIM11_Handler,	
+	(uint32_t)&TIM1_CC_Handler,
+	(uint32_t)&TIM2_Handler,
+	(uint32_t)&TIM3_Handler,
+	(uint32_t)&TIM4_Handler,		//30
+	(uint32_t)&I2C1_EV_Handler,		
+	(uint32_t)&I2C1_ER_Handler,
+	(uint32_t)&I2C2_EV_Handler,
+	(uint32_t)&I2C2_ER_Handler,
+	(uint32_t)&SPI1_Handler,		//35
+	(uint32_t)&SPI2_Handler,		
+	(uint32_t)&USART1_Handler,
+	(uint32_t)&USART2_Handler,
+	(uint32_t)&USART3_Handler,
+	(uint32_t)&EXTI15_10_Handler,		//40
+	(uint32_t)&RTC_Alarm_Handler,		
+	(uint32_t)&OTG_FS_WKUP_Handler,
+	(uint32_t)&TIM8_BRK_TIM12_Handler,
+	(uint32_t)&TIM8_UP_TIM13_Handler,
+	(uint32_t)&TIM8_TRG_COM_TIM14_Handler,	//45
+	(uint32_t)&TIM8_CC_Handler,		
+	(uint32_t)&DMA1_Stream7_Handler,
+	(uint32_t)&FSMC_Handler,
+	(uint32_t)&SDIO_Handler,
+	(uint32_t)&TIM5_Handler,		//50
+	(uint32_t)&SPI3_Handler,		
+	(uint32_t)&UART4_Handler,
+	(uint32_t)&UART5_Handler,
+	(uint32_t)&TIM6_DAC_Handler,
+	(uint32_t)&TIM7_Handler,		//55
+	(uint32_t)&DMA2_Stream0_Handler,	
+	(uint32_t)&DMA2_Stream1_Handler,
+	(uint32_t)&DMA2_Stream2_Handler,
+	(uint32_t)&DMA2_Stream3_Handler,
+	(uint32_t)&DMA2_Stream4_Handler,	//60
+	(uint32_t)&ETH_Handler,			
+	(uint32_t)&ETH_WKUP_Handler,
+	(uint32_t)&CAN2_TX_Handler,
+	(uint32_t)&CAN2_RX0_Handler,
+	(uint32_t)&CAN2_RX1_Handler,		//65
+	(uint32_t)&CAN2_SCE_Handler,		
+	(uint32_t)&OTG_FS_Handler,
+	(uint32_t)&DMA2_Stream5_Handler,
+	(uint32_t)&DMA2_Stream6_Handler,
+	(uint32_t)&DMA2_Stream7_Handler,	//70
+	(uint32_t)&USART6_Handler,		
+	(uint32_t)&I2C3_EV_Handler,
+	(uint32_t)&I2C3_ER_Handler,
+	(uint32_t)&OTG_HS_EP1_OUT_Handler,
+	(uint32_t)&OTG_HS_EP1_IN_Handler,	//75
+	(uint32_t)&OTG_FS_WKUP_Handler,		
+	(uint32_t)&OTG_HS_Handler,
+	(uint32_t)&DCMI_Handler,
+	(uint32_t)&CRYP_Handler,
+	(uint32_t)&HASH_RNG_Handler,		//80
+	(uint32_t)&FPU_Handler			
 	//finish rest of vector table
-
 }; 
 
 void Default_Handler(void) {
